@@ -117,7 +117,3 @@ python export_pruned.py
 7. Click **TAP** (or press `Space`) to start the game. Run `window.__stopFlappyAI()` in the Console anytime to stop the AI.
 
 ---
-
-## License
-
-MIT
