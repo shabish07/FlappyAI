@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-FP_SCALE: int = 1 << 20  # 1,048,576 (exact flappybird.io fixed-point unit)
+FP_SCALE: int = 1 << 20  # 1,048,576 (exact flappybird.io fixed point unit)
 
 ARTIFACTS_DIR = Path("artifacts")
 DATASET_PATH = ARTIFACTS_DIR / "oracle_dataset.npz"
