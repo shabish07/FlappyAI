@@ -16,7 +16,7 @@ from verify import Verifier
 
 
 class SurgicalPruner:
-    """4-stage pruner that strictly enforces 0 crashes after every cut."""
+    """4 stage pruner that strictly enforces 0 crashes after every cut."""
 
     def __init__(
         self,
@@ -109,7 +109,7 @@ class SurgicalPruner:
                 if self._finetune_and_verify(cand, full_check=True):
                     model = cand
                     cut_made = True
-                    print(f"[Stage 3b Greedy] Cut 1 param -> {model.active_params()} params")
+                    print(f"[Stage 3b] Cut 1 param -> {model.active_params()} params")
                     break
             if not cut_made:
                 break
@@ -133,7 +133,7 @@ class SurgicalPruner:
         if not final.passed:
             raise RuntimeError(f"Final verification failed: {final.failure_reason}")
         print(
-            f"[Prune] Verified 100% accuracy over {final.pipes_cleared:,} pipes "
+            f"Verified 100% accuracy over {final.pipes_cleared:,} pipes "
             f"with {model.active_params()} active parameters."
         )
         return model
@@ -171,14 +171,14 @@ def main() -> None:
     model = load_checkpoint(BASE_POLICY_PATH).to(DEVICE)
 
     print(
-        f"[Prune] Device={DEVICE} | Workers={verifier.max_workers} | "
+        f"Device={DEVICE} | Workers={verifier.max_workers} | "
         f"Starting from {BASE_POLICY_PATH} ({model.active_params()} params)"
     )
     pruner = SurgicalPruner(prune_cfg, verifier, data["x"], data["y"])
     pruned = pruner.run(model)
 
     save_checkpoint(pruned, PRUNED_POLICY_PATH)
-    print(f"[Prune] Saved pruned policy -> {PRUNED_POLICY_PATH}")
+    print(f"[Pruned] Saved pruned policy -> {PRUNED_POLICY_PATH}")
 
 
 if __name__ == "__main__":
