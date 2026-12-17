@@ -28,7 +28,7 @@ class Pipe:
 
 
 class FlappySim:
-    """Bit-exact headless replica of the flappybird.io 120 Hz fixed-point engine."""
+    """Bit exact headless replica of the flappybird.io 120 Hz fixed point engine."""
 
     def __init__(
         self,
