@@ -45,7 +45,7 @@ def _numpy_predict(weights: NumpyWeights, state: np.ndarray) -> int:
 def _run_seed_batch(
     args: tuple[PhysicsConfig, NumpyWeights, list[int], int],
 ) -> tuple[bool, int, str | None]:
-    """Top-level worker function (picklable for Windows multiprocessing)."""
+    """Top level worker function (picklable for Windows multiprocessing)."""
     phys_cfg, weights, seeds, pipes_per_seed = args
     cleared_total = 0
     for seed in seeds:
@@ -61,7 +61,7 @@ def _run_seed_batch(
 
 
 class Verifier:
-    """Deterministic 0-crash verification gate using parallel CPU workers."""
+    """Deterministic 0 crash verification gate using parallel CPU workers."""
 
     def __init__(
         self,
