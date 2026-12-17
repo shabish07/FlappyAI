@@ -8,7 +8,7 @@ from train import FlappyNet, load_checkpoint
 
 
 def export_browser_agent_js(model: FlappyNet, label: str) -> str:
-    """Export a single-paste browser agent for live flappybird.io."""
+    """Export a single paste browser agent for live flappybird.io."""
     layers_js = []
     for idx, layer in enumerate(model.layers):
         w = layer.effective_weight.detach().cpu().numpy().tolist()
@@ -17,7 +17,7 @@ def export_browser_agent_js(model: FlappyNet, label: str) -> str:
 
     layers_json = json.dumps(layers_js)
 
-    return f"""// ============================================================================
+    return f"""// 
 // FlappyBird.io AI Agent ({label}) | Active Parameters: {model.active_params()}
 // Features: {list(FEATURE_NAMES)}
 //
@@ -27,7 +27,7 @@ def export_browser_agent_js(model: FlappyNet, label: str) -> str:
 // 3. Right-click the line inside `composeSnapshot` -> "Add conditional breakpoint..."
 // 4. Enter:  (window.__flappy = this, false)
 // 5. Paste this entire file into Console and press Enter.
-// ============================================================================
+//
 (() => {{
   if (window.__stopFlappyAI) window.__stopFlappyAI();
   if (!window.__flappy) {{
