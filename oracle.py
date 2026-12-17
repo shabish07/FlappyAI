@@ -16,7 +16,7 @@ from verify import Verifier
 
 
 class RolloutOracle:
-    """Physics-exact ballistic-apex expert for 120 Hz flappybird.io."""
+    """Physics exact experts for 120 Hz flappybird.io."""
 
     def __init__(self, hover_offset: float = 0.11) -> None:
         self._hover_offset_fp = to_fp(hover_offset)
