@@ -155,7 +155,7 @@ def fit_model(
     batch_size: int,
     weight_decay: float = 0.0,
 ) -> None:
-    """VRAM-resident CUDA training loop with zero per-batch CPU-GPU transfers."""
+    """VRAM resident CUDA training loop with zero per batch CPU-GPU transfers."""
     model.to(DEVICE)
     x_gpu = torch.from_numpy(x_data).to(DEVICE, non_blocking=True)
     y_gpu = torch.from_numpy(y_data).to(DEVICE, non_blocking=True)
@@ -219,7 +219,7 @@ def main() -> None:
 
     data = np.load(DATASET_PATH)
     x_data, y_data = data["x"], data["y"]
-    print(f"[Train] Device={DEVICE} | Loaded {len(x_data):,} samples from {DATASET_PATH}")
+    print(f"[Training] Device={DEVICE} | Loaded {len(x_data):,} samples from {DATASET_PATH}")
 
     verifier = Verifier(phys_cfg, prune_cfg)
     oracle = RolloutOracle()
@@ -245,7 +245,7 @@ def main() -> None:
         if report.passed:
             save_checkpoint(model, BASE_POLICY_PATH)
             np.savez_compressed(DATASET_PATH, x=x_data, y=y_data)
-            print(f"[Train] Saved 0-crash dense policy -> {BASE_POLICY_PATH}")
+            print(f"[Trained] Saved 0 crash dense policy -> {BASE_POLICY_PATH}")
             return
 
         new_x, new_y = harvest_dagger_states(
